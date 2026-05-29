@@ -3,7 +3,7 @@
 Aplicativo web (uma página) para gerar **orçamentos de funilaria e pintura automotiva**
 e exportar um **PDF** profissional pronto para enviar ao cliente.
 
-🔗 **App online:** _(link da Netlify aqui depois do deploy)_
+🔗 **App online:** https://glow-garagem-orcamentos.netlify.app
 
 ## Funcionalidades
 
@@ -41,8 +41,14 @@ python -m http.server 8000
 
 ## Deploy (Netlify)
 
-O site é publicado automaticamente a cada `git push` para a branch principal.
-No painel da Netlify: _Add new site → Import from GitHub_ → selecionar este repositório.
+Hospedado na Netlify (site `glow-garagem-orcamentos`). Publicação manual via CLI:
+
+```bash
+netlify deploy --prod --dir=.
+```
+
+Para publicar **automaticamente a cada `git push`**, conecte o repositório no painel da
+Netlify: _Project → Build & deploy → Link repository_ → selecionar este repositório no GitHub.
 Sem comando de build; o conteúdo é a raiz do projeto.
 
 ---
