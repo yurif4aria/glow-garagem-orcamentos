@@ -1,0 +1,10 @@
+# Ferramentas locais do Claude Code (preview, backup, scripts de extração)
+.claude/
+
+# Arquivos temporários do SO
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependências (não usadas, mas por segurança)
+node_modules/

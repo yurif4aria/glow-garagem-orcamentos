@@ -1,0 +1,4 @@
+# Site estático puro: sem etapa de build, publica a raiz do repositório.
+[build]
+  publish = "."
+  command = ""

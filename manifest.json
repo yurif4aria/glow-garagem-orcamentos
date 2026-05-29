@@ -1,0 +1,12 @@
+{
+  "name": "Glow Garagem · Orçamentos",
+  "short_name": "Glow Orçamentos",
+  "description": "Gerador de orçamentos de funilaria e pintura automotiva",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f4f5",
+  "theme_color": "#1a1a1a",
+  "icons": [
+    { "src": "assets/logo.jpg", "type": "image/jpeg", "sizes": "any" }
+  ]
+}
