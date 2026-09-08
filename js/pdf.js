@@ -15,19 +15,22 @@ function buildPDF(){
   const M = 40;
   const cW = W - M*2;
 
-  const GOLD=[212,165,49], GOLD_L=[244,215,123], GOLD_D=[138,101,8];
-  const BLACK=[14,14,14], DARK=[26,22,12];
+  // Paleta da identidade Maikon: preto, vermelho e cromado.
+  // RED preenche áreas; RED_L é o vermelho aceso da logo, para texto sobre o preto.
+  const RED=[213,18,27], RED_L=[255,72,72], CHROME=[230,233,236];
+  const WHITE=[255,255,255];
+  const BLACK=[11,11,13], DARK=[23,23,27];
 
   let y=0;
 
   /* ---- HEADER com LOGO OFICIAL (a logo ja contem nome, slogan e telefone) ---- */
   const logoW = 248;
-  const logoH = logoW * 0.5641;
+  const logoH = logoW * LOGO_RATIO;
   const padTop = 16, padBot = 16;
   const bandH = logoH + padTop + padBot;
   doc.setFillColor(...BLACK);
   doc.rect(0,0,W,bandH,'F');
-  doc.setFillColor(...GOLD);
+  doc.setFillColor(...RED);
   doc.rect(0,bandH,W,3,'F');
 
   const logoX = (W - logoW)/2;
@@ -37,11 +40,11 @@ function buildPDF(){
   y = bandH + 3 + 18;
 
   /* ---- TITLE BAR ---- */
-  doc.setFillColor(...GOLD);
+  doc.setFillColor(...RED);
   doc.roundedRect(M, y, cW, 26, 3, 3, 'F');
-  doc.setFont('times','bold');doc.setTextColor(...BLACK);doc.setFontSize(13);
+  doc.setFont('times','bold');doc.setTextColor(...WHITE);doc.setFontSize(13);
   doc.setCharSpace(2);doc.text('ORÇAMENTO DE SERVIÇOS', M+12, y+17);doc.setCharSpace(0);
-  doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(60,46,6);
+  doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(255,205,205);
   doc.text('Serviços Gerais Realizados', W-M-12, y+17, {align:'right'});
   y+=26;
 
@@ -72,11 +75,11 @@ function buildPDF(){
     ensureSpace(headH+rowH+subH);
     doc.setFillColor(...DARK);
     doc.roundedRect(M, y, cW, headH, 2, 2, 'F');
-    doc.setFillColor(...GOLD);
+    doc.setFillColor(...RED);
     doc.roundedRect(M+6, y+5, 22, 12, 2, 2, 'F');
-    doc.setFont('times','bold');doc.setTextColor(...BLACK);doc.setFontSize(9);
+    doc.setFont('times','bold');doc.setTextColor(...WHITE);doc.setFontSize(9);
     doc.text(String(vi+1).padStart(2,'0'), M+17, y+13.5, {align:'center'});
-    doc.setFont('times','bold');doc.setTextColor(...GOLD_L);doc.setFontSize(12);
+    doc.setFont('times','bold');doc.setTextColor(...CHROME);doc.setFontSize(12);
     doc.text(v.name, M+36, y+15);
     y+=headH;
     v.services.forEach((s,si)=>{
@@ -88,7 +91,7 @@ function buildPDF(){
       const dLines = doc.splitTextToSize(s.d, cW-110);
       doc.text(dLines[0], M+8, y+13);
       if(s.brinde){
-        doc.setFont('helvetica','bolditalic');doc.setTextColor(...GOLD_D);doc.setFontSize(9.5);
+        doc.setFont('helvetica','bolditalic');doc.setTextColor(...RED);doc.setFontSize(9.5);
         doc.text('BRINDE', M+cW-8, y+13, {align:'right'});
       } else {
         doc.setFont('helvetica','bold');doc.setTextColor(30,30,30);doc.setFontSize(9.5);
@@ -99,9 +102,9 @@ function buildPDF(){
     ensureSpace(subH);
     doc.setFillColor(...DARK);
     doc.roundedRect(M, y, cW, subH, 2, 2, 'F');
-    doc.setFont('helvetica','bold');doc.setTextColor(...GOLD);doc.setFontSize(9);
+    doc.setFont('helvetica','bold');doc.setTextColor(...RED_L);doc.setFontSize(9);
     doc.setCharSpace(1.5);doc.text('SUBTOTAL', M+10, y+14.5);doc.setCharSpace(0);
-    doc.setFont('times','bold');doc.setTextColor(...GOLD_L);doc.setFontSize(12);
+    doc.setFont('times','bold');doc.setTextColor(...CHROME);doc.setFontSize(12);
     doc.text('R$ '+BRL.format(v.sub), M+cW-10, y+15, {align:'right'});
     y+=subH+12;
   });
@@ -111,27 +114,27 @@ function buildPDF(){
   ensureSpace(58);
   doc.setFillColor(...DARK);
   doc.roundedRect(M, y, cW, 50, 4, 4, 'F');
-  doc.setDrawColor(...GOLD);doc.setLineWidth(1);
+  doc.setDrawColor(...RED);doc.setLineWidth(1);
   doc.roundedRect(M, y, cW, 50, 4, 4, 'S');
-  doc.setFont('times','bold');doc.setTextColor(...GOLD);doc.setFontSize(11);
+  doc.setFont('times','bold');doc.setTextColor(...RED_L);doc.setFontSize(11);
   doc.setCharSpace(1);doc.text('VALOR TOTAL — SERVIÇOS GERAIS', M+16, y+22);doc.setCharSpace(0);
   doc.setFont('helvetica','normal');doc.setTextColor(150,146,136);doc.setFontSize(8);
   doc.text('Soma de todos os veículos relacionados', M+16, y+35);
-  doc.setFont('times','bold');doc.setTextColor(...GOLD_L);doc.setFontSize(24);
+  doc.setFont('times','bold');doc.setTextColor(...CHROME);doc.setFontSize(24);
   doc.text('R$ '+BRL.format(grand), M+cW-16, y+33, {align:'right'});
   y+=50;
 
   footer();
   function footer(){
     const fy=H-32;
-    doc.setDrawColor(...GOLD_D);doc.setLineWidth(.5);
+    doc.setDrawColor(...RED);doc.setLineWidth(.5);
     doc.line(M, fy-8, W-M, fy-8);
     doc.setFont('helvetica','normal');doc.setTextColor(110,106,96);doc.setFontSize(8);
-    doc.text('Glow Garagem · Pintura Automotiva · Maikon (48) 98824-2500', M, fy);
+    doc.text('Maikon · Funilaria e Pintura de Automóveis · WhatsApp (48) 98824-2500', M, fy);
     // Texto à direita COM espaçamento entre letras: o align:'right' do jsPDF não
     // considera o charSpace e acaba estourando a margem. Por isso medimos a largura
     // (incluindo o espaçamento) e posicionamos manualmente para terminar em W-M.
-    doc.setFont('helvetica','bold');doc.setTextColor(...GOLD_D);doc.setFontSize(8);
+    doc.setFont('helvetica','bold');doc.setTextColor(...RED);doc.setFontSize(8);
     const qa = 'QUALIDADE & ACABAMENTO', qaS = 1.5;
     doc.setCharSpace(qaS);
     const qaW = doc.getTextWidth(qa) + qaS*(qa.length-1);
@@ -144,7 +147,7 @@ function buildPDF(){
   const safeName = (data.cliente||'orcamento')
     .normalize('NFD').replace(/[^\x00-\x7F]/g,'')
     .replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-') || 'orcamento';
-  const filename = `Orcamento-GlowGaragem-${safeName}.pdf`;
+  const filename = `Orcamento-Maikon-${safeName}.pdf`;
   const blob = doc.output('blob');
   return { doc, filename, blob };
 }
@@ -191,8 +194,8 @@ async function sharePDF(){
   const file = new File([res.blob], res.filename, { type:'application/pdf' });
   const shareData = {
     files:[file],
-    title:'Orçamento Glow Garagem',
-    text:`Orçamento Glow Garagem${data.cliente?(' — '+data.cliente):''}`
+    title:'Orçamento Maikon Funilaria e Pintura',
+    text:`Orçamento Maikon Funilaria e Pintura${data.cliente?(' — '+data.cliente):''}`
   };
 
   // Suporte a compartilhamento de arquivos (Android/iOS modernos)

@@ -1,11 +1,11 @@
 {
-  "name": "Glow Garagem · Orçamentos",
-  "short_name": "Glow Orçamentos",
+  "name": "Maikon Funilaria e Pintura · Orçamentos",
+  "short_name": "Maikon Orçamentos",
   "description": "Gerador de orçamentos de funilaria e pintura automotiva",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#f4f4f5",
-  "theme_color": "#1a1a1a",
+  "theme_color": "#0b0b0d",
   "icons": [
     { "src": "assets/logo.jpg", "type": "image/jpeg", "sizes": "any" }
   ]

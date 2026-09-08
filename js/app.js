@@ -1,5 +1,5 @@
 /* ============================================================
-   GLOW GARAGEM · ORÇAMENTOS — lógica da interface
+   MAIKON FUNILARIA E PINTURA · ORÇAMENTOS — lógica da interface
    Ordem de carregamento: logo.js → pdf.js → app.js (este, por último)
    ============================================================ */
 
@@ -127,6 +127,8 @@ function recalc(){
 
 /* ===================== AUTO-SAVE ===================== */
 /* Não perde o orçamento ao fechar/recarregar o navegador. */
+// A chave mantém o nome antigo de propósito: renomeá-la apagaria o orçamento
+// que já está salvo no navegador de quem usa o app.
 const STORE_KEY = 'glow_orcamento_v1';
 let _saveTimer;
 function save(){ clearTimeout(_saveTimer); _saveTimer = setTimeout(doSave, 250); }

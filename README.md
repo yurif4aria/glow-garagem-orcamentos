@@ -1,4 +1,4 @@
-# Glow Garagem · Orçamentos
+# Maikon Funilaria e Pintura · Orçamentos
 
 Aplicativo web (uma página) para gerar **orçamentos de funilaria e pintura automotiva**
 e exportar um **PDF** profissional pronto para enviar ao cliente.
@@ -19,7 +19,7 @@ e exportar um **PDF** profissional pronto para enviar ao cliente.
 ```
 index.html        Estrutura da página
 css/styles.css    Estilos
-js/logo.js        Logo da empresa em base64 (usado no PDF)
+js/logo.js        Logo em base64 + proporção (LOGO_RATIO), usados no PDF
 js/pdf.js         Geração e compartilhamento do PDF (jsPDF)
 js/app.js         Interface, cálculos, máscara e salvamento automático
 assets/logo.jpg   Logo (ícone do app / favicon)
@@ -53,4 +53,4 @@ Sem comando de build; o conteúdo é a raiz do projeto.
 
 ---
 
-Glow Garagem · Pintura Automotiva · Maikon (48) 98824-2500
+Maikon · Funilaria e Pintura de Automóveis · WhatsApp (48) 98824-2500
