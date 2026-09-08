@@ -24,7 +24,7 @@ function buildPDF(){
   let y=0;
 
   /* ---- HEADER com LOGO OFICIAL (a logo ja contem nome, slogan e telefone) ---- */
-  const logoW = 248;
+  const logoW = 220;
   const logoH = logoW * LOGO_RATIO;
   const padTop = 16, padBot = 16;
   const bandH = logoH + padTop + padBot;

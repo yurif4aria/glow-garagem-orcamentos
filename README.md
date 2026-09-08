@@ -22,7 +22,8 @@ css/styles.css    Estilos
 js/logo.js        Logo em base64 + proporção (LOGO_RATIO), usados no PDF
 js/pdf.js         Geração e compartilhamento do PDF (jsPDF)
 js/app.js         Interface, cálculos, máscara e salvamento automático
-assets/logo.jpg   Logo (ícone do app / favicon)
+assets/logo.jpg   Logo oficial (usada no PDF)
+assets/icon.jpg   Ícone quadrado (favicon / tela de início)
 manifest.json     Permite "Adicionar à tela de início"
 netlify.toml      Configuração de deploy (site estático)
 ```
